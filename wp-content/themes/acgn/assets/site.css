@@ -234,3 +234,27 @@ h2 + p, h3 + p { margin-top: 1rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* More useful content, with compact spacing and progressive disclosure. */
+.section { padding-block: 4.5rem; }
+.path-section { padding-top: 4rem; }
+.path-card p:not(.text-link) { max-width: 370px; }
+.club-grid, .training-grid, .editorial-grid, .events-grid { gap: 4rem; }
+.supporting-copy { margin-top: 1.2rem; font-size: .9rem; color: var(--wp--custom--muted-text); }
+.faq-section { border-top: 1px solid var(--wp--custom--header-border); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: start; }
+.faq-intro > p:not(.eyebrow,.text-link) { max-width: 420px; margin-top: 1.3rem; color: var(--wp--custom--muted-text); }
+.faq-list .wp-block-details:first-child { border-top: 1px solid var(--wp--custom--border); }
+.faq-list summary { padding-right: .5rem; font-size: 1rem; }
+.faq-list p { color: var(--wp--custom--muted-text); font-size: .95rem; }
+.visit-note { margin-top: 1.5rem; padding-left: 1.2rem; border-left: 2px solid var(--wp--preset--color--forest); }
+.visit-note h3 { font-family: var(--wp--preset--font-family--body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.visit-note p { font-size: .9rem; }
+@media (max-width: 999px) {
+  .club-grid, .training-grid, .editorial-grid, .events-grid, .faq-grid { gap: 2.5rem; }
+}
+@media (max-width: 700px) {
+  .section { padding-block: 3rem; }
+  .faq-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .path-card p:not(.text-link) { max-width: none; }
+  .club-grid, .training-grid, .editorial-grid, .events-grid { gap: 2rem; }
+}
