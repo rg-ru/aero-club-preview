@@ -258,3 +258,11 @@ h2 + p, h3 + p { margin-top: 1rem; }
   .path-card p:not(.text-link) { max-width: none; }
   .club-grid, .training-grid, .editorial-grid, .events-grid { gap: 2rem; }
 }
+/* CSS grid owns spacing; suppress Gutenberg's additional flow margins. */
+.path-grid > .wp-block-group,
+.club-grid > .wp-block-group,
+.training-grid > .wp-block-group,
+.events-grid > .wp-block-group,
+.editorial-grid > .wp-block-group,
+.gift-grid > .wp-block-group,
+.faq-grid > .wp-block-group { margin-block-start: 0; }
