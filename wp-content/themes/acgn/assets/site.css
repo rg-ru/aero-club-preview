@@ -277,3 +277,74 @@ h2 + p, h3 + p { margin-top: 1rem; }
   .aircraft-card:hover img, .aircraft-card:focus-within img { transform: scale(1.025); }
   .text-link a { transition: color 180ms ease; }
 }
+
+/* Voucher page: use the full content width with useful, compact companion panels. */
+.voucher-hero { padding-block: 3.5rem; }
+.voucher-hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 4rem; }
+.voucher-hero-grid > *, .voucher-content-grid > *, .voucher-facts > *, .voucher-closing-grid > * { margin-block: 0; min-width: 0; }
+.voucher-intro h1 { font-size: clamp(2.8rem, 4.7vw, 4.8rem); }
+.voucher-intro .lead { max-width: 34rem; font-size: 1rem; }
+.voucher-intro .wp-block-buttons { margin-top: 1.5rem; }
+.voucher-micro { margin-top: 1rem; color: var(--wp--custom--muted-text); font-size: .875rem; }
+.voucher-visual > * { margin-block: 0; }
+.voucher-hero-photo { margin: 0; }
+.voucher-hero-photo img { width: 100%; aspect-ratio: 1.45; object-fit: cover; object-position: center; }
+.voucher-photo-caption { background: var(--wp--preset--color--surface); padding: 1.2rem 1.5rem; }
+.voucher-photo-caption .eyebrow { margin-bottom: .3rem; color: var(--wp--preset--color--brand); }
+.voucher-photo-caption p + p { margin-top: 0; font-size: .9rem; }
+.voucher-facts-section { border-block: 1px solid var(--wp--custom--header-border); background: var(--wp--preset--color--surface); }
+.voucher-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-block: 1.8rem; }
+.voucher-fact + .voucher-fact { border-left: 1px solid var(--wp--custom--border); padding-left: 2rem; }
+.voucher-fact h3 { font-family: var(--wp--preset--font-family--body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.voucher-fact p { font-size: .9rem; color: var(--wp--custom--muted-text); margin-top: .6rem; }
+.voucher-content { padding-block: 3.5rem; }
+.voucher-content-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 4rem; }
+.voucher-process h2, .voucher-questions h2, .voucher-closing h2 { font-size: clamp(2rem, 2.8vw, 2.7rem); }
+.voucher-process .eyebrow { margin-bottom: .8rem; }
+.voucher-steps { margin: 1.5rem 0 0; padding-left: 1.6rem; }
+.voucher-steps > li { padding: .8rem 0 .8rem .7rem; }
+.voucher-steps > li::marker { color: var(--wp--preset--color--brand); font-weight: 600; }
+.voucher-steps h3 { font: 400 1.5rem/1.3 var(--wp--preset--font-family--heading); }
+.voucher-steps p { font-size: .95rem; color: var(--wp--custom--muted-text); margin-top: .5rem; }
+.voucher-request { position: sticky; top: 2rem; padding: 2rem; background: var(--wp--preset--color--brand); color: var(--wp--preset--color--paper); }
+.voucher-request .eyebrow, .voucher-request .voucher-micro { color: var(--wp--preset--color--paper); }
+.voucher-request h2 { font-size: 2.5rem; }
+.voucher-request > p:not(.eyebrow) { font-size: .95rem; }
+.voucher-request .wp-block-button, .voucher-request .wp-block-buttons { width: 100%; }
+.voucher-request .wp-block-buttons { margin-top: 1.5rem; }
+.voucher-request .wp-block-button__link { width: 100%; color: var(--wp--preset--color--brand); background: var(--wp--preset--color--paper); }
+.voucher-request .wp-block-button__link:hover { background: var(--wp--preset--color--surface); }
+.voucher-request a { color: var(--wp--preset--color--paper); }
+.voucher-request .voucher-phone { margin-top: 1.3rem; font-size: .875rem; }
+.voucher-request-note { border-top: 1px solid currentColor; margin-top: 1.5rem; padding-top: 1.5rem; }
+.voucher-request-note h3 { font: 600 1rem/1.5 var(--wp--preset--font-family--body); letter-spacing: 0; }
+.voucher-request-note p { font-size: .9rem; }
+.voucher-request .voucher-micro { font-size: .875rem; }
+.voucher-questions { margin-top: 2.4rem; }
+.voucher-questions .faq-list { margin-top: 1.5rem; }
+.voucher-questions .wp-block-details { padding-block: 1rem; }
+.voucher-closing { border-top: 1px solid var(--wp--custom--header-border); padding-block: 3rem; }
+.voucher-closing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.voucher-closing-photo img { width: 100%; aspect-ratio: 1.7; object-fit: cover; }
+.voucher-closing-copy .eyebrow { margin-bottom: .75rem; }
+.voucher-closing-copy > p:not(.eyebrow) { font-size: .95rem; color: var(--wp--custom--muted-text); }
+@media (max-width: 999px) {
+  .voucher-hero-grid, .voucher-content-grid { gap: 2rem; }
+  .voucher-request { padding: 1.5rem; }
+  .voucher-request h2 { font-size: 2rem; }
+  .voucher-facts { gap: 1.25rem; }
+  .voucher-fact + .voucher-fact { padding-left: 1.25rem; }
+}
+@media (max-width: 760px) {
+  .voucher-hero { padding-block: 2rem; }
+  .voucher-hero-grid, .voucher-content-grid, .voucher-closing-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .voucher-intro h1 { font-size: clamp(2.6rem, 9.5vw, 3.5rem); }
+  .voucher-intro .wp-block-button, .voucher-intro .wp-block-buttons, .voucher-closing .wp-block-button { width: 100%; }
+  .voucher-intro .wp-block-button__link, .voucher-closing .wp-block-button__link { width: 100%; }
+  .voucher-hero-photo img { aspect-ratio: 1.7; }
+  .voucher-facts { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.5rem; }
+  .voucher-fact + .voucher-fact { border-left: 0; border-top: 1px solid var(--wp--custom--border); padding: 1rem 0 0; }
+  .voucher-content { padding-block: 2rem; }
+  .voucher-request { position: static; }
+  .voucher-closing { padding-block: 2rem; }
+}
