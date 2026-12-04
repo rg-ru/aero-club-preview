@@ -258,11 +258,22 @@ h2 + p, h3 + p { margin-top: 1rem; }
   .path-card p:not(.text-link) { max-width: none; }
   .club-grid, .training-grid, .editorial-grid, .events-grid { gap: 2rem; }
 }
-/* CSS grid owns spacing; suppress Gutenberg's additional flow margins. */
-.path-grid > .wp-block-group,
-.club-grid > .wp-block-group,
-.training-grid > .wp-block-group,
-.events-grid > .wp-block-group,
-.editorial-grid > .wp-block-group,
-.gift-grid > .wp-block-group,
-.faq-grid > .wp-block-group { margin-block-start: 0; }
+/* Grid items must not inherit Gutenberg flow margins (including query-loop LI). */
+:is(.path-grid, .fleet-grid, .club-grid, .training-grid, .events-grid,
+    .editorial-grid, .gift-grid, .faq-grid, .news-grid, .footer-grid) > * {
+  margin-block: 0;
+  min-width: 0;
+}
+.fleet-grid { align-items: stretch; }
+.fleet-grid > li { display: flex; }
+.aircraft-card { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.aircraft-card > * { margin-block: 0; }
+.aircraft-card > .wp-block-post-featured-image { flex-shrink: 0; overflow: hidden; }
+.aircraft-card .card-body { display: flex; flex: 1; flex-direction: column; }
+.aircraft-card .wp-block-post-excerpt { display: flex; flex: 1; flex-direction: column; }
+.aircraft-card .wp-block-post-excerpt__more-text { margin-top: auto; padding-top: 1rem; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .aircraft-card img { transition: transform 350ms ease; }
+  .aircraft-card:hover img, .aircraft-card:focus-within img { transform: scale(1.025); }
+  .text-link a { transition: color 180ms ease; }
+}
