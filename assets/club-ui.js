@@ -58,10 +58,4 @@
   [starts,minutes].forEach(input=>input.addEventListener('input',update));year.addEventListener('change',update);update();
  });
 
- document.querySelectorAll('[data-weglide-src]').forEach(button=>button.addEventListener('click',()=>{
-  const url=button.dataset.weglideSrc;
-  if(!/^https:\/\/www\.weglide\.org\/embedded\/club\/[1-9]\d{0,8}\?bgcolor=ffffff$/.test(url))return;
-  const iframe=document.createElement('iframe');iframe.title='Aktuelle Vereinsflüge auf WeGlide';iframe.src=url;iframe.loading='lazy';iframe.width='100%';iframe.height='650';iframe.referrerPolicy='strict-origin-when-cross-origin';
-  button.parentElement.querySelector('.weglide-frame').append(iframe);button.hidden=true;
- }));
 })();
