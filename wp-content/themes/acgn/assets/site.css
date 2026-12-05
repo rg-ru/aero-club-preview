@@ -423,3 +423,12 @@ h2 + p, h3 + p { margin-top: 1rem; }
  .acgn-cost-estimate h2, .weglide-panel h2 { font-size: 2rem; }
  .cost-rates dl > div { font-size: .9rem; }
 }
+
+/* Imported archive reports retain their original publication date and readable flow. */
+.article-page h1, .archive-entry h3 { overflow-wrap: anywhere; hyphens: auto; }
+.article-page .wp-block-image { margin-block: 1.75rem; }
+.article-page .wp-block-image img { max-width: 100%; height: auto; margin-inline: auto; }
+.article-page .wp-block-image figcaption { margin-top: .6rem; color: var(--wp--custom--muted-text); font-size: .875rem; }
+.archive-context { padding: .8rem 1rem; border-left: 2px solid var(--wp--preset--color--brand); background: var(--wp--preset--color--surface); font-size: .875rem; color: var(--wp--custom--muted-text); }
+.archive-source { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--wp--custom--border); font-size: .875rem; }
+.reading a { overflow-wrap: anywhere; }
