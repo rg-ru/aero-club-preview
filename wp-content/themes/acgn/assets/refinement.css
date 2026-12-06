@@ -1,0 +1,109 @@
+/* Visual refinement shared by the frontend and Gutenberg; content order stays native. */
+body { -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+.section { padding-block: clamp(3rem, 5.5vw, 5.5rem); }
+.eyebrow { font-size: .875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.wp-site-blocks > header { position: sticky; top: -33px; z-index: 50; }
+.site-header { background: color-mix(in srgb, var(--wp--preset--color--paper) 94%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.header-inner { min-height: 94px; }
+.brand, .brand img { width: 116px; }
+.brand img { height: 78px; }
+.main-navigation a { position: relative; }
+.main-navigation a::after { content: ''; position: absolute; inset: auto 0 -.4rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 220ms ease; }
+.main-navigation a:hover::after, .main-navigation a:focus-visible::after { transform: scaleX(1); }
+.club-subnav { background: var(--wp--preset--color--paper); border-top: 0; }
+.club-subnav .container { padding-block: .6rem; }
+.club-secondary-navigation { color: var(--wp--custom--muted-text); }
+.club-secondary-navigation a { color: inherit; }
+.club-secondary-navigation a:hover { color: var(--wp--preset--color--brand); }
+.wp-block-button__link { border-radius: 100px; padding-inline: 1.65rem; transition: background-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
+.wp-block-button__link:focus-visible { outline-offset: 4px; }
+.hero { min-height: clamp(640px, 82svh, 960px); }
+.hero::before { background: linear-gradient(90deg,rgba(8,23,33,.78),rgba(8,23,33,.32)),linear-gradient(0deg,rgba(8,23,33,.3),transparent 60%); }
+.hero-photo { overflow: hidden; }
+.hero-photo img { transform: scale(1.08); will-change: transform; }
+.hero h1 { font-size: clamp(3rem, 6.4vw, 6.6rem); line-height: 1.1; }
+.hero-description { max-width: 610px; line-height: 1.75; }
+.hero .is-style-outline .wp-block-button__link { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.04); }
+.hero-caption { display: flex; align-items: center; gap: 1rem; font-size: .875rem; letter-spacing: .06em; }
+.hero-caption::after { content: ''; width: 52px; height: 1px; background: currentColor; opacity: .6; }
+.path-grid { gap: 1.25rem; }
+.path-card { border: 1px solid var(--wp--custom--header-border); border-radius: 12px; padding: 2rem; background: var(--wp--preset--color--paper); }
+.path-card h3, .club-area-card h3 { font-family: var(--wp--preset--font-family--body); font-size: 1.35rem; font-weight: 600; letter-spacing: -.04em; line-height: 1.35; }
+.path-card p:not(.text-link) { font-size: .95rem; line-height: 1.75; }
+.text-link a { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
+.community-section { border-top: 0; }
+.club-grid { gap: 5rem; }
+.club-copy { padding-top: 1rem; }
+.training-section { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--paper); }
+.training-section .eyebrow { color: var(--wp--custom--footer-muted); }
+.training-section .training-copy > p:not(.eyebrow), .training-section .training-step p { color: var(--wp--custom--footer-muted); }
+.training-step { border-color: var(--wp--custom--line-on-dark); }
+.training-section .wp-block-button__link { background: var(--wp--preset--color--paper); color: var(--wp--preset--color--ink); }
+.training-section :focus-visible { outline-color: var(--wp--preset--color--paper); }
+.aircraft-card { border: 1px solid var(--wp--custom--header-border); border-radius: 12px; overflow: hidden; }
+.aircraft-card .card-body { padding: 1.5rem; }
+.aircraft-card .wp-block-post-featured-image { margin: 0; }
+.aircraft-card img { height: 240px; }
+.card-body h3 { font-size: 2rem; }
+.gift-photo, .airfield-photo, .editorial-photo, .voucher-visual { overflow: hidden; border-radius: 12px; }
+.gift-photo img, .airfield-photo img { transition: transform 700ms cubic-bezier(.2,.7,.25,1); }
+.news-card { column-gap: 2rem; padding-block: 2rem; }
+.news-card h3 { font-family: var(--wp--preset--font-family--body); font-size: 1.25rem; font-weight: 500; line-height: 1.55; letter-spacing: -.03em; }
+.events-section, .club-surface { background: #f5f7f9; }
+.event-empty { padding: 1.5rem 1.75rem; background: var(--wp--preset--color--paper); border: 1px solid var(--wp--custom--header-border); border-radius: 12px; }
+.faq-section { border: 0; }
+.faq-list .wp-block-details { padding-block: 1.4rem; }
+.faq-list summary { line-height: 1.6; }
+.club-area-grid { gap: 1.25rem; }
+.club-area-card { padding: 1.8rem; border: 1px solid var(--wp--custom--header-border); border-radius: 12px; background: var(--wp--preset--color--paper); }
+.home-flights .weglide-panel { border: 0; padding: 0; }
+.weglide-frame { overflow: hidden; border-radius: 12px; }
+.site-footer { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--paper); border: 0; padding-top: 4rem; }
+.site-footer .footer-brand p, .site-footer a, .footer-bottom { color: var(--wp--custom--footer-muted); }
+.site-footer a:hover { color: var(--wp--preset--color--paper); }
+.footer-bottom { border-color: var(--wp--custom--line-on-dark); }
+.site-footer :focus-visible { outline-color: var(--wp--preset--color--paper); }
+.page-intro { background: #f5f7f9; border: 0; }
+.voucher-request, .cost-planner, .editorial-empty, .weglide-panel { border-radius: 12px; }
+.archive-filters input, .archive-filters select, .cost-planner input, .cost-planner select { border-radius: 6px; }
+.scroll-progress { position: fixed; inset: 0 auto auto 0; width: 100%; height: 2px; background: var(--wp--preset--color--brand); transform: scaleX(0); transform-origin: left; z-index: 100; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+ .path-card, .aircraft-card, .club-area-card { transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
+ .path-card:hover, .aircraft-card:hover, .club-area-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(23,35,49,.07); border-color: var(--wp--custom--border); }
+ .wp-block-button__link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(23,35,49,.1); }
+ .gift-photo:hover img, .airfield-photo:hover img { transform: scale(1.035); }
+}
+@media (max-width: 999px) {
+ .header-inner { min-height: 84px; }
+ .club-grid { gap: 2.5rem; }
+ .path-card { padding: 1.4rem; }
+}
+@media (max-width: 700px) {
+ .wp-site-blocks > header { position: relative; top: 0; }
+ .header-inner { min-height: 82px; }
+ .brand, .brand img { width: 105px; }
+ .brand img { height: 70px; }
+ .club-subnav .container { overflow-x: auto; scrollbar-width: thin; }
+ .club-subnav nav.club-secondary-navigation { display: block; }
+ .club-secondary-navigation .wp-block-navigation__container { display: flex; width: max-content; flex-wrap: nowrap; gap: 1.3rem; }
+ .club-secondary-navigation a { white-space: nowrap; }
+ .hero { min-height: min(730px,max(600px,80svh)); }
+ .hero h1 { font-size: clamp(1.9rem,9.4vw,3.1rem); line-height: 1.2; }
+ .hero-inner { padding-top: 3rem; }
+ .hero .eyebrow { font-size: .75rem; }
+ .hero-caption { font-size: .8125rem; }
+ .path-card { padding: 1.6rem; }
+ .path-grid { gap: 1rem; }
+ .club-copy { padding-top: 0; }
+ .aircraft-card img { height: auto; }
+ .news-card h3 { font-size: 1.2rem; }
+ .carousel-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .carousel-controls button { font-size: .875rem; }
+ .carousel-controls span { grid-column: 1 / -1; grid-row: 2; font-size: .875rem; }
+ .carousel-controls button:last-child { grid-column: 2; grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .hero-photo img { transform: none; will-change: auto; }
+ .scroll-progress { display: none; }
+}
