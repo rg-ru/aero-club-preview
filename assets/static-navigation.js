@@ -19,7 +19,23 @@
       opener.setAttribute('aria-expanded', 'true'); closer.focus();
     });
     closer.addEventListener('click', close);
+    const toggles = [...panel.querySelectorAll('button.wp-block-navigation-submenu__toggle')];
+    const collapse = () => toggles.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+    toggles.forEach(btn => btn.addEventListener('click', () => {
+      const expand = btn.getAttribute('aria-expanded') !== 'true';
+      collapse();
+      btn.setAttribute('aria-expanded', String(expand));
+    }));
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) collapse(); });
+    nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) collapse(); });
     panel.addEventListener('keydown', e => {
+      if (!panel.classList.contains('is-menu-open')) {
+        if (e.key === 'Escape') {
+          toggles.find(btn => btn.getAttribute('aria-expanded') === 'true')?.focus();
+          collapse();
+        }
+        return;
+      }
       if (e.key === 'Escape') { e.preventDefault(); close(); }
       if (e.key !== 'Tab') return;
       const items = [...panel.querySelectorAll('a,button')].filter(el => el.getClientRects().length);
